@@ -1,5 +1,3 @@
-const HtmlWebpackPlugin = require('html-webpack-plugin');
-const InlineChunkHtmlPlugin = require('react-dev-utils/InlineChunkHtmlPlugin');
 const path = require('path');
 
 module.exports = (env, argv) => ({
@@ -9,8 +7,8 @@ module.exports = (env, argv) => ({
   devtool: argv.mode === 'production' ? false : 'inline-source-map',
 
   entry: {
-    ui: './src/app/index.tsx', // The entry point for your UI code
-    code: './src/plugin/controller.ts', // The entry point for your plugin code
+    ui: './src/app/index.html', // The entry point for your UI code
+    code: { import: './src/plugin/controller.ts', html: false }, // The entry point for your plugin code
   },
 
   module: {
@@ -21,7 +19,7 @@ module.exports = (env, argv) => ({
       // Enables including CSS by doing "import './file.css'" in your TypeScript code
       { test: /\.css$/, use: ['style-loader', { loader: 'css-loader' }] },
 
-      // Allows you to use "<%= require('./file.svg') %>" in your HTML code to get a data URI
+      // Inline imported images as data URIs.
       { test: /\.(png|jpg|gif|webp|svg)$/, loader: 'url-loader' },
     ],
   },
@@ -30,18 +28,10 @@ module.exports = (env, argv) => ({
   resolve: { extensions: ['.tsx', '.ts', '.jsx', '.js'] },
 
   output: {
+    // Figma loads the UI as a single HTML file.
+    html: { inline: 'script' },
+    htmlFilename: 'ui.html',
     filename: '[name].js',
     path: path.resolve(__dirname, 'dist'), // Compile into a folder called "dist"
   },
-
-  // Tells Webpack to generate "ui.html" and to inline "ui.ts" into it
-  plugins: [
-    new HtmlWebpackPlugin({
-      template: './src/app/index.html',
-      filename: 'ui.html',
-      chunks: ['ui'],
-      cache: false,
-    }),
-    new InlineChunkHtmlPlugin(HtmlWebpackPlugin, [/ui/]),
-  ],
 });

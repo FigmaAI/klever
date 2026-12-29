@@ -9,7 +9,7 @@
     "allowSyntheticDefaultImports": true,
     "removeComments": true,
     "noImplicitAny": false,
-    "moduleResolution": "node",
+    "moduleResolution": "bundler",
     "typeRoots": ["./node_modules/@types", "./node_modules/@figma"],
     "resolveJsonModule": true
   }
